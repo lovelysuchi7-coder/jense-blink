@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jensé Blink</title>
+    <style>
+        body { background-color: #1a1a1a; color: #ffb6c1; font-family: sans-serif; margin: 0; overflow: hidden; text-align: center; }
+        #menu { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+        .btn { background: none; border: 2px solid #ffb6c1; color: #ffb6c1; padding: 15px; margin: 10px; border-radius: 25px; width: 220px; cursor: pointer; font-size: 18px; }
+        #game-board { display: none; width: 100vw; height: 100vh; position: relative; background: linear-gradient(180deg, #1a1a1a 0%, #2d1b1e 100%); }
+        .tile { width: 25%; height: 120px; background: #ffb6c1; position: absolute; box-shadow: 0 0 15px #ffb6c1; border-radius: 8px; }
+        #score { position: absolute; top: 20px; width: 100%; z-index: 5; font-size: 28px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="menu">
+        <h1 style="letter-spacing: 3px;">JENSÉ BLINK</h1>
+        <button class="btn" onclick="start()">🍦 Play Ice Cream</button>
+    </div>
+    <div id="score">Score: 0</div>
+    <div id="game-board"></div>
+    <script>
+        let s = 0;
+        function start() {
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('game-board').style.display = 'block';
+            setInterval(create, 800);
+        }
+        function create() {
+            const t = document.createElement('div');
+            t.className = 'tile';
+            t.style.left = (Math.floor(Math.random() * 4) * 25) + '%';
+            t.style.top = '-120px';
+            document.getElementById('game-board').appendChild(t);
+            let p = -120;
+            const iv = setInterval(() => {
+                p += 7; t.style.top = p + 'px';
+                if (p > window.innerHeight) { clearInterval(iv); if(t.parentNode) t.remove(); }
+            }, 16);
+            t.onmousedown = (e) => { e.preventDefault(); s += 10; document.getElementById('score').innerText = "Score: " + s; clearInterval(iv); t.remove(); };
+        }
+    </script>
+</body>
+</html>
